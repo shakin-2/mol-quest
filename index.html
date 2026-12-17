@@ -33,6 +33,7 @@
   --bad: #ff6b6b;
   --bad-soft: #3d1520;
   --hp-mid: #ffd34d;
+  --cursor: #ff8a3d;
   --f-pixel: "DotGothic16", "Hiragino Sans", "Yu Gothic", monospace;
   --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --f-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -55,6 +56,9 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 16px;
 }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sndtop { font-family: var(--f-pixel); font-size: 1.2rem; min-width: 44px; min-height: 44px; border: 3px solid var(--win-line); background: var(--win); color: var(--accent); border-radius: 8px; box-shadow: 0 0 0 3px var(--win); cursor: pointer; touch-action: manipulation; }
+.snd.mute { opacity: .55; text-decoration: line-through; }
 h1 { font-family: var(--f-pixel); font-weight: 400; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; margin: 0; letter-spacing: .08em; color: var(--accent); text-shadow: 3px 3px 0 #5a2a00; }
 sub, sup { font-size: .7em; line-height: 0; }
 
@@ -124,22 +128,20 @@ select {
   background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
   background-size: 6px 6px; background-repeat: no-repeat;
 }
-.seg { display: inline-flex; border: 2px solid var(--accent); border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%; }
+.seg { position: relative; display: inline-flex; border: 2px solid var(--accent); border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg label { padding: 6px 16px; cursor: pointer; font-family: var(--f-pixel); color: var(--accent); text-align: center; line-height: 1.4; }
 .seg label small { display: block; font-size: .68rem; color: var(--muted); }
 .seg input:not(:first-child) + label { border-left: 2px solid var(--accent); }
 .seg input:checked + label { background: var(--accent); color: var(--accent-fg); }
 .seg input:checked + label small { color: var(--accent-fg); }
-.seg input:focus-visible + label { outline: 2px solid var(--fg); outline-offset: -4px; }
+.seg input:focus-visible + label { outline: 3px solid var(--cursor); outline-offset: -5px; }
 .note { margin: 0; font-size: .85rem; color: var(--muted); }
 .note.err { color: var(--bad); font-weight: 700; }
 .note-list { margin: 0; padding-left: 1.3em; display: grid; gap: 2px; font-size: .85rem; color: var(--muted); line-height: 1.6; }
 .note-list li::marker { color: var(--accent); }
 .reset-area { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
 #btn-reset { padding-inline: 0; }
-.reset-confirm { border: 2px solid var(--bad); border-radius: 8px; padding: 10px 12px; display: grid; gap: 8px; width: 100%; }
-.reset-confirm p { margin: 0; font-size: .88rem; }
 .btn.danger { background: var(--bad); border-color: var(--bad); color: var(--win); box-shadow: 0 3px 0 #7a1f1f; }
 .last { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; margin: 16px 0 0; }
 
@@ -342,6 +344,37 @@ aside { display: grid; gap: 16px; min-width: 0; }
 .atb i.soon { background: var(--bad); animation: blink .5s steps(1) infinite; }
 .status .time { font-variant-numeric: tabular-nums; color: var(--muted); }
 .status .time b { font-weight: 400; color: var(--accent); font-size: 1.1em; }
+.qright { display: flex; align-items: center; gap: 10px; }
+.sndbtn { font-family: var(--f-pixel); font-size: .75rem; line-height: 1.6; border: 1.5px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 0 10px; cursor: pointer; touch-action: manipulation; }
+.sndbtn { color: var(--accent); border-color: var(--accent); }
+.dlg { position: fixed; inset: 0; z-index: 60; background: #05060fcc; display: flex; align-items: center; justify-content: center; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.dbox { background: var(--win); border: 3px solid var(--win-line); border-radius: 10px; box-shadow: 0 0 0 3px var(--win); padding: 16px; width: min(100%, 420px); max-height: calc(100vh - 32px); overflow: auto; display: grid; gap: 12px; }
+.dbox h3 { margin: 0; font-family: var(--f-pixel); font-weight: 400; font-size: 1.3rem; color: var(--accent); text-align: center; }
+.dbox .note { font-size: .82rem; }
+.srow { display: grid; grid-template-columns: 4.5em repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; font-family: var(--f-pixel); }
+.sbtn { font-family: var(--f-pixel); font-size: .95rem; border: 2px solid var(--line); background: var(--key); color: var(--fg); border-radius: 6px; padding: 6px 0; cursor: pointer; touch-action: manipulation; }
+.sbtn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.dclose { justify-self: center; }
+.dbox.dbg { width: min(100%, 560px); }
+.trow { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--f-pixel); }
+.trow .sbtn { min-width: 72px; padding: 6px 12px; }
+.zk-dbgnote { display: inline-block; margin: 8px 0 0; }
+.dlvs { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.dlvs .sbtn { padding: 6px 0; font-size: .85rem; }
+.dlvs .sbtn:first-child { grid-column: span 2; }
+.dmons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.dmon { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; font-size: .68rem; line-height: 1.25; }
+.dmon canvas { width: 44px; height: 44px; image-rendering: pixelated; }
+.dbtns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.dbgbadge { font-family: var(--f-pixel); font-size: .78rem; background: var(--bad); color: var(--win); border-radius: 4px; padding: 1px 8px; }
+@media (max-width: 600px) { .dlvs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .dmons { grid-template-columns: repeat(5, minmax(0, 1fr)); } .dmon { font-size: .58rem; } .dmon canvas { width: 36px; height: 36px; } }
+/* one-column screens wider than a phone: the action buttons also stay at the bottom of the screen */
+@media (min-width: 601px) and (max-width: 820px) {
+  #battle .btns { position: sticky; bottom: 0; z-index: 5; margin-inline: -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 2px solid var(--line); }
+}
+/* keyboard cursor (arrow keys) */
+#home select:focus-visible, #home .btn:focus-visible, #zukan .btn:focus-visible, #summary .btn:focus-visible { outline: 3px solid var(--cursor); outline-offset: 2px; }
+.sbtn:focus-visible, #battle .btn:focus-visible, .sndbtn:focus-visible, .sndtop:focus-visible, .dbox .btn:focus-visible { outline: 3px solid var(--cursor); outline-offset: 2px; }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
 /* ---- phone ---- */
@@ -404,7 +437,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
 
   /* monster on the left, hero status on the right, messages below: the question starts high on the screen */
   .wrap[data-screen="battle"] { padding-block-start: 10px; }
-  .wrap[data-screen="battle"] > h1 { display: none; }
+  .wrap[data-screen="battle"] > .top { display: none; }
   #battle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "field status" "msg msg" "quiz quiz" "calc calc"; column-gap: 10px; }
   #field { grid-area: field; }
   #status { grid-area: status; }
@@ -459,7 +492,10 @@ aside { display: grid; gap: 16px; min-width: 0; }
 </head>
 <body>
 <div class="wrap" id="wrap">
-  <h1>モル計算クエスト</h1>
+  <header class="top">
+    <h1>モル計算クエスト</h1>
+    <button class="sndtop snd" id="hSnd" type="button" aria-label="おとの設定">♪</button>
+  </header>
 
   <div class="main">
     <div class="col">
@@ -471,6 +507,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
             <span class="lv" id="h-lv"></span>
             <div class="expbar" aria-hidden="true"><i id="h-exp"></i></div>
             <small id="h-exptext"></small>
+            <span class="dbgbadge" id="dbg-badge" hidden>デバッグモード</span>
           </div>
         </div>
         <div class="settings">
@@ -540,6 +577,8 @@ aside { display: grid; gap: 16px; min-width: 0; }
               <li>正解するたびに経験値が入り、戦闘中でもレベルが上がります。</li>
               <li>まちがえると、モンスターから反撃を受けます。</li>
               <li>えらんだ数の敵をすべてたおすと、クリアです。</li>
+              <li>画面右上の「♪」で、BGMと効果音の大きさ（OFF・小・中・大）を変えられます。授業中など音を出せない場所では OFF にしてください。</li>
+              <li>キーボードでは、↑ ↓ で項目をえらび、← → で切りかえ、Enter で決定できます。</li>
             </ul>
           </div>
           <div class="btns"><button class="btn big" id="btn-start" type="button">ぼうけんに でる</button></div>
@@ -548,13 +587,6 @@ aside { display: grid; gap: 16px; min-width: 0; }
         <p class="last" id="last" hidden></p>
         <div class="reset-area">
           <button class="btn quiet" id="btn-reset" type="button">レベル・ずかん・ベストタイムをリセット</button>
-          <div class="reset-confirm" id="reset-confirm" hidden>
-            <p id="reset-text"></p>
-            <div class="btns">
-              <button class="btn danger" id="btn-reset-yes" type="button">リセットする</button>
-              <button class="btn ghost" id="btn-reset-no" type="button">やめる</button>
-            </div>
-          </div>
           <p class="note" id="reset-done" hidden>レベル・ずかん・ベストタイムをリセットしました。レベル1から ぼうけんを はじめましょう。</p>
         </div>
       </section>
@@ -563,6 +595,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
       <section class="win" id="zukan" hidden>
         <div class="zk-head"><h2 class="sum-title" style="font-size:1.4rem">モンスターずかん</h2><span class="zk-count" id="zk-count"></span></div>
         <p class="note">たおした モンスターが とうろくされます。まだ たおしていない モンスターは かげだけ うつります。</p>
+        <p class="dbgbadge zk-dbgnote" id="zk-dbg" hidden>デバッグモード：ずかんを全部表示中（記録は変わりません）</p>
         <div class="zk-grid" id="zk-grid"></div>
         <div class="btns" style="margin-top:14px"><button class="btn" id="btn-zk-back" type="button">タイトルへ もどる</button></div>
       </section>
@@ -587,7 +620,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
         <section class="win msg" id="msg" tabindex="0" aria-live="polite"></section>
 
         <section class="card" id="quiz">
-          <div class="qhead"><span class="tag" id="q-tag"></span><span class="turn" id="q-no"></span></div>
+          <div class="qhead"><span class="tag" id="q-tag"></span><span class="qright"><span class="turn" id="q-no"></span><button class="sndbtn snd" id="btn-snd" type="button" aria-label="おとの設定">♪ おと</button></span></div>
           <div class="qbody">
             <div class="tile" aria-hidden="true"><div class="mm" id="t-mm"></div><div class="fm" id="t-fm"></div><div class="nm" id="t-nm"></div></div>
             <p class="qtext" id="q-text"></p>
@@ -632,7 +665,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
             <button class="btn ghost" id="btn-skip" type="button">ぼうぎょ<span class="long">（解答を見る）</span></button>
             <button class="btn quiet" id="btn-quit" type="button">にげる<span class="long">（タイトルへ）</span></button>
           </div>
-          <p class="kbd">キーボードでも入力できます（× → *、÷ → /、10ⁿ → E、6.0×10²³ → A、22.4 → V、← → でカーソル移動、Enter で答え合わせ・次へ、Esc で消去）。式の中をタップすると、その位置にカーソルが移ります。</p>
+          <p class="kbd">キーボードでも入力できます（× → *、÷ → /、10ⁿ → E、6.0×10²³ → A、22.4 → V、← → で式のカーソル移動、Enter で答え合わせ・次へ、Esc で消去）。↑ ↓ で「♪ おと」「こうげき！」「にげる」をえらび、「こうげき！」では ← → で「ヒント」「ぼうぎょ」にも移れます。式の中をタップすると、その位置にカーソルが移ります。</p>
         </section>
       </div>
 
@@ -681,6 +714,7 @@ aside { display: grid; gap: 16px; min-width: 0; }
     </aside>
   </div>
 </div>
+<div class="dlg" id="dlg" hidden></div>
 <div class="redflash" id="redflash"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -1002,6 +1036,7 @@ function exprView() {
 
 function press(k) {
   if (answered) return;
+  SND.se('key');
   cursor = Math.max(0, Math.min(cursor, expr.length));
   let before = expr.slice(0, cursor);
   const after = expr.slice(cursor);
@@ -1071,6 +1106,239 @@ const store = {
 };
 const $ = id => document.getElementById(id);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- sound: original chiptune BGM and effects, synthesized with Web Audio (no audio files) ----------
+// Every melody below was written for this game. Levels: off / se (effects only) / all (BGM + effects).
+const SND = (() => {
+  const NOTE = { C: -9, 'C#': -8, D: -7, 'D#': -6, Eb: -6, E: -5, F: -4, 'F#': -3, G: -2, 'G#': -1, Ab: -1, A: 0, 'A#': 1, Bb: 1, B: 2 };
+  const hz = n => { const m = n.match(/^([A-G][#b]?)(\d)$/); return 440 * 2 ** ((NOTE[m[1]] + (+m[2] - 4) * 12) / 12); };
+  // "C5/2 E5/2 -/4": note/length in 16th-note steps, "-" is a rest, "|" marks a bar (ignored)
+  const seq = s => {
+    const notes = []; let t = 0;
+    for (const tok of s.trim().split(/\s+/)) {
+      if (tok === '|') continue;
+      const [n, l] = tok.split('/');
+      if (n !== '-') notes.push([t, hz(n), +l]);
+      t += +l;
+    }
+    return { notes, len: t };
+  };
+  const up = n => n.replace(/\d$/, d => +d + 1);
+  // driving bass: root and octave in 8th notes, one root per bar
+  const pump = roots => seq(roots.map(r => `${r}/2 ${up(r)}/2 `.repeat(4)).join(' '));
+  // broken chords in 8th notes, one chord per bar
+  const arp = chords => seq(chords.map(c => [0, 1, 2, 1, 0, 1, 2, 1].map(i => `${c[i]}/2`).join(' ')).join(' '));
+  const drums = (bars, kick, snare, hat) => {
+    const out = [];
+    for (let b = 0; b < bars; b++) {
+      kick.forEach(s => out.push([b * 16 + s, 'kick']));
+      snare.forEach(s => out.push([b * 16 + s, 'snare']));
+      hat.forEach(s => out.push([b * 16 + s, 'hat']));
+    }
+    return out;
+  };
+  const every2 = [0, 2, 4, 6, 8, 10, 12, 14];
+
+  const TRACKS = {
+    // title: "たびだちの あさ" — bright and hopeful, D major, 16 bars (A section + bridge)
+    title: { bpm: 104, loop: true, lead: ['p25', .085],
+      mel: seq('D5/4 F#5/2 A5/2 D6/6 C#6/2 | B5/4 A5/2 G5/2 F#5/8 | G5/4 B5/2 A5/2 G5/4 F#5/2 E5/2 | F#5/4 E5/2 D5/2 E5/8 | '
+        + 'D5/4 F#5/2 A5/2 D6/6 E6/2 | F#6/4 E6/2 D6/2 C#6/4 B5/4 | G5/2 A5/2 B5/2 G5/2 E5/4 C#6/4 | D6/12 -/4 | '
+        + 'B5/6 A5/2 G5/4 F#5/4 | E5/6 F#5/2 G5/8 | A5/6 G5/2 F#5/4 E5/4 | D5/6 E5/2 F#5/8 | '
+        + 'G5/4 F#5/2 E5/2 A5/4 G5/2 F#5/2 | B5/4 A5/2 G5/2 C#6/8 | D6/4 A5/2 F#5/2 E5/4 C#5/4 | D5/12 -/4'),
+      bass: seq('D3/8 A2/8 | G2/8 D3/8 | E3/8 B2/8 | A2/8 E3/8 | D3/8 A2/8 | B2/8 F#3/8 | A2/8 E3/8 | D3/16 | '
+        + 'G2/8 D3/8 | E3/8 B2/8 | A2/8 E3/8 | D3/8 A2/8 | G2/8 D3/8 | A2/8 E3/8 | A2/8 C#3/8 | D3/16'),
+      arp: arp([['D4', 'F#4', 'A4'], ['G3', 'B3', 'D4'], ['E4', 'G4', 'B4'], ['A3', 'C#4', 'E4'], ['D4', 'F#4', 'A4'], ['B3', 'D4', 'F#4'], ['A3', 'C#4', 'E4'], ['D4', 'F#4', 'A4'],
+        ['G3', 'B3', 'D4'], ['E4', 'G4', 'B4'], ['A3', 'C#4', 'E4'], ['D4', 'F#4', 'A4'], ['G3', 'B3', 'D4'], ['A3', 'C#4', 'G4'], ['A3', 'C#4', 'E4'], ['D4', 'F#4', 'A4']]),
+      drums: drums(16, [0], [], [8]) },
+    // battle: "けいさんの たたかい" — brisk, A minor
+    battle: { bpm: 150, loop: true, lead: ['p25', .09],
+      mel: seq('A4/2 -/1 A4/1 C5/2 E5/2 D5/2 C5/2 B4/2 C5/2 | A4/6 E4/2 A4/2 B4/2 C5/4 | D5/2 -/1 D5/1 F5/2 A5/2 G5/2 F5/2 E5/2 D5/2 | E5/8 -/2 E5/2 G#5/4 | A5/2 G5/2 F5/2 E5/2 D5/2 C5/2 B4/2 A4/2 | F5/4 E5/4 D5/4 C5/2 B4/2 | C5/2 D5/2 E5/2 A4/2 B4/2 C5/2 D5/2 B4/2 | A4/12 -/4'),
+      bass: pump(['A2', 'A2', 'D2', 'E2', 'F2', 'D2', 'E2', 'A2']),
+      arp: arp([['A3', 'C4', 'E4'], ['A3', 'C4', 'E4'], ['D4', 'F4', 'A4'], ['E4', 'G#4', 'B4'], ['F4', 'A4', 'C5'], ['D4', 'F4', 'A4'], ['E4', 'G#4', 'B4'], ['A3', 'C4', 'E4']]),
+      drums: drums(8, [0, 8], [4, 12], every2) },
+    // last enemy: "さいごの てき" — tense, D minor
+    boss: { bpm: 168, loop: true, lead: ['square', .075],
+      mel: seq('D5/2 D5/2 F5/2 D5/2 G#5/2 A5/4 -/2 | A5/2 G5/2 F5/2 E5/2 F5/4 D5/4 | Bb4/2 Bb4/2 D5/2 Bb4/2 E5/2 F5/4 -/2 | F5/2 E5/2 D5/2 C#5/2 D5/8 | D6/2 C6/2 A5/2 F5/2 D6/2 C6/2 A5/2 G#5/2 | A5/8 G5/4 F5/4 | E5/2 F5/2 G5/2 A5/2 Bb5/2 A5/2 G5/2 F5/2 | E5/4 C#5/4 A4/8'),
+      bass: pump(['D2', 'D2', 'Bb1', 'A1', 'D2', 'Bb1', 'C2', 'A1']),
+      drums: drums(8, [0, 6, 8, 14], [4, 12], every2) },
+    // quest clear jingle
+    win: { bpm: 132, loop: false, lead: ['p25', .1],
+      mel: seq('C5/2 E5/2 G5/2 C6/4 B5/2 A5/2 B5/2 | G5/4 A5/2 B5/2 C6/12'),
+      harm: seq('E4/2 G4/2 C5/2 E5/4 D5/2 C5/2 D5/2 | B4/4 C5/2 D5/2 E5/12'),
+      bass: seq('C3/8 E3/4 G2/4 | G2/4 G2/4 C3/12') },
+    // defeat jingle
+    lose: { bpm: 66, loop: false, lead: ['triangle', .16],
+      mel: seq('A4/4 G4/4 F4/4 E4/4 | D4/4 E4/2 C#4/2 D4/8'),
+      bass: seq('D3/8 A2/8 | Bb2/8 A2/4 D2/4') },
+  };
+
+  let ctx = null, master, bgmBus, seBus, noiseBuf, waves = {};
+  // volume steps 0=OFF 1=小 2=中 3=大, kept separately for BGM and effects
+  const BGV = [0, 0.2, 0.38, 0.6], SEV = [0, 0.3, 0.55, 0.85];
+  let vol = { bgm: 0, se: 0 }, want = null, cur = null, timer = null, step = 0, nextT = 0;
+  // the current screen's track keeps 'playing' silently while BGM is OFF, so turning it back ON joins mid-song
+  let wantAt = 0, joinMid = false;
+  try {
+    const v = JSON.parse(localStorage.getItem('molq.sound2'));
+    if (v) vol = { bgm: +v.bgm || 0, se: +v.se || 0 };
+    else {  // carry over the earlier OFF / effects only / BGM+effects choice
+      const old = JSON.parse(localStorage.getItem('molq.sound'));
+      if (old === 'all') vol = { bgm: 2, se: 2 }; else if (old === 'se') vol = { bgm: 0, se: 2 };
+    }
+  } catch (e) { }
+  const anyOn = () => vol.bgm > 0 || vol.se > 0;
+
+  function ensure() {
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+    bgmBus = ctx.createGain(); bgmBus.gain.value = BGV[vol.bgm]; bgmBus.connect(master);
+    seBus = ctx.createGain(); seBus.gain.value = SEV[vol.se]; seBus.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // pulse waves with 25% and 12.5% duty, built from their Fourier series
+    for (const [name, duty] of [['p25', .25], ['p12', .125]]) {
+      const N = 32, re = new Float32Array(N), im = new Float32Array(N);
+      for (let n = 1; n < N; n++) re[n] = 2 / (n * Math.PI) * Math.sin(n * Math.PI * duty);
+      waves[name] = ctx.createPeriodicWave(re, im);
+    }
+    return true;
+  }
+
+  function tone(bus, type, f, t, dur, vol, slideTo) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    if (waves[type]) o.setPeriodicWave(waves[type]); else o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(vol * 0.6, t + Math.max(0.012, dur * 0.5));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(bus);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(bus, t, dur, vol, ftype, freq) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; f.type = ftype; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(bus);
+    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+  }
+
+  // ---- background music: a small step sequencer with look-ahead scheduling ----
+  const compiled = {};
+  function compile(name) {
+    if (compiled[name]) return compiled[name];
+    const tr = TRACKS[name], len = tr.mel.len, ev = Array.from({ length: len }, () => []);
+    for (const [ch, part] of [['mel', tr.mel], ['harm', tr.harm], ['bass', tr.bass], ['arp', tr.arp]]) {
+      if (part) part.notes.forEach(([t, f, l]) => { if (t < len) ev[t].push([ch, f, l]); });
+    }
+    (tr.drums || []).forEach(([t, d]) => ev[t].push([d]));
+    return (compiled[name] = { tr, ev, len });
+  }
+  function voice(e, t, spb, tr) {
+    const [ch, f, l] = e, dur = l * spb;
+    if (ch === 'mel') tone(bgmBus, tr.lead[0], f, t, dur * 0.92, tr.lead[1]);
+    else if (ch === 'harm') tone(bgmBus, 'p12', f, t, dur * 0.9, tr.lead[1] * 0.55);
+    else if (ch === 'bass') tone(bgmBus, 'triangle', f, t, dur * 0.85, 0.2);
+    else if (ch === 'arp') tone(bgmBus, 'p12', f, t, dur * 0.7, 0.025);
+    else if (ch === 'kick') tone(bgmBus, 'sine', 150, t, 0.12, 0.35, 45);
+    else if (ch === 'snare') noise(bgmBus, t, 0.1, 0.12, 'bandpass', 1800);
+    else if (ch === 'hat') noise(bgmBus, t, 0.03, 0.04, 'highpass', 7000);
+  }
+  function tick() {
+    if (!cur) return;
+    const spb = 60 / cur.tr.bpm / 4;
+    while (nextT < ctx.currentTime + 0.15) {
+      for (const e of cur.ev[step]) voice(e, nextT, spb, cur.tr);
+      nextT += spb; step++;
+      if (step >= cur.len) {
+        if (cur.tr.loop) step = 0;
+        else { stopBgm(); return; }
+      }
+    }
+  }
+  function stopBgm() { clearInterval(timer); timer = null; cur = null; }
+  function startBgm() {
+    if (!vol.bgm || !want || !ctx || ctx.state !== 'running') return;
+    if (cur && cur.name === want) return;
+    stopBgm();
+    cur = { name: want, ...compile(want) };
+    step = 0;
+    if (joinMid) {
+      // start at the bar the track would have reached by now
+      const passed = Math.floor((performance.now() - wantAt) / 1000 / (60 / cur.tr.bpm / 4));
+      if (!cur.tr.loop && passed >= cur.len) { cur = null; joinMid = false; return; }  // a jingle that has already ended
+      step = Math.floor((cur.tr.loop ? passed % cur.len : passed) / 16) * 16;
+    }
+    joinMid = false;
+    nextT = ctx.currentTime + 0.06;
+    timer = setInterval(tick, 25); tick();
+  }
+
+  // ---- sound effects ----
+  const SE = {
+    key: t => tone(seBus, 'square', 1250, t, 0.03, 0.035),
+    select: t => { tone(seBus, 'p25', 880, t, 0.05, 0.07); tone(seBus, 'p25', 1320, t + 0.05, 0.07, 0.07); },
+    start: t => ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => tone(seBus, 'p25', hz(n), t + i * 0.05, 0.09, 0.09)),
+    slash: t => { noise(seBus, t, 0.14, 0.28, 'bandpass', 3200); tone(seBus, 'sawtooth', 1400, t, 0.1, 0.05, 260); },
+    hit: t => { tone(seBus, 'square', 240, t, 0.13, 0.16, 70); noise(seBus, t, 0.09, 0.22, 'lowpass', 900); },
+    crit: t => {
+      tone(seBus, 'square', 300, t, 0.13, 0.17, 80); noise(seBus, t, 0.1, 0.25, 'lowpass', 1200);
+      tone(seBus, 'square', 360, t + 0.09, 0.15, 0.17, 70); tone(seBus, 'p25', 1760, t + 0.09, 0.12, 0.05);
+    },
+    defeat: t => { ['A5', 'E5', 'C5', 'A4', 'E4'].forEach((n, i) => tone(seBus, 'p25', hz(n), t + i * 0.055, 0.08, 0.08)); noise(seBus, t, 0.35, 0.12, 'lowpass', 600); },
+    miss: t => { tone(seBus, 'square', 392, t, 0.08, 0.07); tone(seBus, 'square', 277, t + 0.09, 0.14, 0.07); },
+    guard: t => tone(seBus, 'square', 1500, t, 0.09, 0.06, 700),
+    damage: t => { noise(seBus, t, 0.28, 0.38, 'lowpass', 650); tone(seBus, 'square', 120, t, 0.22, 0.13, 50); },
+    heal: t => ['G5', 'B5', 'D6', 'G6'].forEach((n, i) => tone(seBus, 'p25', hz(n), t + i * 0.045, 0.1, 0.06)),
+    levelup: t => {
+      ['E5', 'G5', 'B5', 'D6'].forEach((n, i) => tone(seBus, 'p25', hz(n), t + i * 0.06, 0.08, 0.08));
+      ['C6', 'G5', 'E5'].forEach(n => tone(seBus, 'p25', hz(n), t + 0.26, 0.4, 0.06));
+    },
+    appear: t => { tone(seBus, 'triangle', 220, t, 0.25, 0.14, 660); tone(seBus, 'p12', 660, t + 0.05, 0.2, 0.035, 1320); },
+    boss: t => { noise(seBus, t, 0.9, 0.3, 'lowpass', 220); tone(seBus, 'sawtooth', 55, t, 0.9, 0.1, 41); },
+    hint: t => { tone(seBus, 'triangle', 1047, t, 0.18, 0.13); tone(seBus, 'triangle', 1568, t + 0.08, 0.28, 0.1); },
+    warn: t => { tone(seBus, 'square', 990, t, 0.05, 0.045); tone(seBus, 'square', 990, t + 0.1, 0.05, 0.045); },
+  };
+  function se(name) {
+    if (!vol.se || !ctx || ctx.state !== 'running') return;
+    SE[name](ctx.currentTime + 0.005);
+  }
+
+  // Audio may only start from a viewer's tap or key press, so the first gesture wakes it up.
+  function unlock() {
+    if (!anyOn() || !ensure()) return;
+    if (ctx.state !== 'running') ctx.resume().then(startBgm, () => {});
+    else startBgm();
+  }
+  ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { capture: true }));
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend();
+    else if (anyOn()) ctx.resume().then(startBgm, () => {});
+  });
+
+  return {
+    get vol() { return { ...vol }; },
+    setVol(kind, v) {
+      if (kind === 'bgm' && !vol.bgm && v) joinMid = true;  // OFF → ON: pick the song up where it would be now
+      vol[kind] = v;
+      try { localStorage.setItem('molq.sound2', JSON.stringify(vol)); } catch (e) { }
+      if (ctx) { bgmBus.gain.value = BGV[vol.bgm]; seBus.gain.value = SEV[vol.se]; }
+      if (!vol.bgm) stopBgm();
+      unlock();
+    },
+    music(name) { if (name !== want) { want = name; wantAt = performance.now(); joinMid = false; } if (cur && cur.name !== name) stopBgm(); startBgm(); },
+    se,
+  };
+})();
+
 
 // ---------- monsters (16x16 pixel sprites) ----------
 const SPRITES = {  // 32x32 dot sprites
@@ -1473,18 +1741,21 @@ function renderZukan() {
   const got = MONSTERS.filter(m => z[m.id]).length;
   $('zk-count').textContent = `${got} / ${MONSTERS.length}`;
   $('btn-zukan').textContent = `モンスターずかん（${got} / ${MONSTERS.length}）`;
+  // debug mode can show every page of the book without touching the saved record
+  const d = dbg(), all = !!(d && d.dx);
+  $('zk-dbg').hidden = !all;
   const grid = $('zk-grid');
   grid.innerHTML = MONSTERS.map((m, i) => {
-    const n = z[m.id] || 0;
-    return `<div class="zk${n ? '' : ' unknown'}">
+    const n = z[m.id] || 0, show = n || all;
+    return `<div class="zk${show ? '' : ' unknown'}">
       <canvas width="16" height="16" aria-hidden="true"></canvas>
       <div class="zk-no">No.${String(i + 1).padStart(2, '0')}${m.boss ? '　ラスボス' : ''}</div>
-      <div class="zk-name">${n ? m.name : '？？？'}</div>
-      ${n ? `<div class="zk-stat">HP ${m.boss ? m.hp + '〜' : m.hp}　こうげき ${m.atk}${m.boss ? '〜' : ''}<br>こうげき間隔 ${ATTACK_WAIT[m.id]}びょう（アクティブ）</div>
-      <p class="zk-desc">${m.desc}</p><div class="zk-kills">たおした かず：${n}</div>` : '<p class="zk-desc">まだ たおしていない。</p>'}
+      <div class="zk-name">${show ? m.name : '？？？'}</div>
+      ${show ? `<div class="zk-stat">HP ${m.boss ? m.hp + '〜' : m.hp}　こうげき ${m.atk}${m.boss ? '〜' : ''}<br>こうげき間隔 ${ATTACK_WAIT[m.id]}びょう（アクティブ）</div>
+      <p class="zk-desc">${m.desc}</p><div class="zk-kills">たおした かず：${n}${n ? '' : '（まだ たおしていない）'}</div>` : '<p class="zk-desc">まだ たおしていない。</p>'}
     </div>`;
   }).join('');
-  grid.querySelectorAll('canvas').forEach((c, i) => drawSprite(c, MONSTERS[i], !z[MONSTERS[i].id]));
+  grid.querySelectorAll('canvas').forEach((c, i) => drawSprite(c, MONSTERS[i], !z[MONSTERS[i].id] && !all));
 }
 
 // ---------- hero level ----------
@@ -1492,7 +1763,8 @@ const levelOf = exp => Math.floor(Math.sqrt(exp / 40)) + 1;
 const expFor = lv => 40 * (lv - 1) ** 2;
 function renderHero() {
   const exp = store.get('molq.exp', 0), lv = levelOf(exp);
-  $('h-lv').textContent = `ゆうしゃ Lv.${lv}`;
+  const d = dbg();
+  $('h-lv').textContent = d && d.lv ? `ゆうしゃ Lv.${lv}（バトルは Lv.${d.lv}）` : `ゆうしゃ Lv.${lv}`;
   const lo = expFor(lv), hi = expFor(lv + 1);
   $('h-exp').style.width = Math.round((exp - lo) / (hi - lo) * 100) + '%';
   $('h-exptext').textContent = `EXP ${exp}（つぎの レベルまで あと ${hi - exp}）`;
@@ -1547,6 +1819,7 @@ function show(id) {
   ['home', 'battle', 'summary', 'zukan'].forEach(x => $(x).hidden = x !== id);
   $('wrap').dataset.screen = id;
   if (id !== 'battle') setMap(null);
+  if (id === 'home' || id === 'zukan') SND.music('title');
 }
 function readSettings() {
   settings = { from: $('sel-from').value, to: $('sel-to').value, count: +document.querySelector('input[name="count"]:checked').value,
@@ -1592,11 +1865,15 @@ function spawn(i) {
   set.enemyIdx = i;
   const m = monsterStats(set.lineup[i], set.target);
   set.enemy = { ...m, hp: m.max };
-  set.gauge = 0;
+  set.gauge = 0; set.warned = false;
   drawSprite($('e-sprite'), m);
   $('stage').className = 'stage';
   replay($('stage'), 'appear');
   renderEnemy();
+  // the last enemy of a multi-enemy adventure (and アボガドラゴン) gets the tense track
+  const finale = m.boss || (i === set.target - 1 && (set.target > 1 || m.id === 'king'));
+  SND.music(finale ? 'boss' : 'battle');
+  SND.se(finale ? 'boss' : 'appear');
 }
 function renderEnemy() {
   const e = set.enemy;
@@ -1621,6 +1898,7 @@ function gainExp(n, lines) {
   const after = store.get('molq.exp', 0) + n;
   store.set('molq.exp', after);
   set.exp += n;
+  if (set.fixedLevel) return;  // debug mode: the chosen level stays as it is
   const lv = levelOf(after);
   if (lv <= set.level) return;
   const diff = lv - set.level;
@@ -1631,17 +1909,24 @@ function gainExp(n, lines) {
   lines.push(`こうげきりょくが ${diff}、さいだいHPが ${5 * diff} あがった。HPも すこし かいふくした！`);
   setTimeout(() => {
     popup('LEVEL UP!', 'lvup');
+    SND.se('levelup');
     if (!reduceMotion.matches) replay($('status'), 'lvflash');
     FX.fireworks(1);
   }, 1100);
 }
 
-function startSet() {
+// opts.lineup (debug mode): fight exactly these monsters instead of the usual adventure
+let lastOpts = null;
+function startSet(opts = null) {
+  SND.se('start');
   readSettings();
   const c = combos(settings.from, settings.to);
   if (!c.length) return;
-  const level = levelOf(store.get('molq.exp', 0));
-  set = { combos: c, target: settings.count, mode: settings.mode, ta: settings.ta === 'on', time: 0, gauge: 0, lineup: makeLineup(settings.count), results: [], level, startLevel: level, php: hpForLevel(level), pmax: hpForLevel(level), streak: 0, kills: 0, exp: 0, over: false };
+  lastOpts = opts;
+  const d = dbg(), fixed = !!(d && d.lv);
+  const level = fixed ? d.lv : levelOf(store.get('molq.exp', 0));
+  const lineup = opts && opts.lineup ? opts.lineup : makeLineup(settings.count);
+  set = { combos: c, target: lineup.length, mode: settings.mode, ta: settings.ta === 'on', time: 0, gauge: 0, lineup, results: [], level, startLevel: level, fixedLevel: fixed, debug: !!d, php: hpForLevel(level), pmax: hpForLevel(level), streak: 0, kills: 0, exp: 0, over: false };
   cur = null;
   show('battle');
   window.scrollTo(0, 0);  // the battle always starts at the top of the page
@@ -1718,7 +2003,8 @@ function heroAttack(lines) {
   const sl = $('slash');
   sl.classList.toggle('crit', crit);
   replay(sl, 'go');
-  setTimeout(() => { replay($('stage'), 'hit'); popup(String(dmg), crit ? 'crit' : ''); }, 160);
+  SND.se('slash');
+  setTimeout(() => { replay($('stage'), 'hit'); popup(String(dmg), crit ? 'crit' : ''); SND.se(crit ? 'crit' : 'hit'); }, 160);
   if (e.hp <= 0) {
     set.kills++;
     set.killExp = e.max;
@@ -1727,13 +2013,13 @@ function heroAttack(lines) {
     if (!z[e.id]) lines.push(`${e.name}の データが モンスターずかんに とうろくされた！`);
     z[e.id] = (z[e.id] || 0) + 1;
     store.set('molq.zukan', z);
-    setTimeout(() => { replay($('stage'), 'dead'); FX.cracker(); }, 650);
+    setTimeout(() => { replay($('stage'), 'dead'); FX.cracker(); SND.se('defeat'); }, 650);
   }
   if (set.streak % 3 === 0 && set.php < set.pmax) {
     const heal = Math.min(20, set.pmax - set.php);
     set.php += heal;
     lines.push(`${set.streak}れんぞく せいかい！ HPが ${heal} かいふくした。`);
-    setTimeout(() => popup('+' + heal + ' HP', 'heal'), 900);
+    setTimeout(() => { popup('+' + heal + ' HP', 'heal'); SND.se('heal'); }, 900);
   }
   // 5 EXP for every correct answer, plus the enemy's EXP when it falls
   gainExp(5 + (set.killExp || 0), lines);
@@ -1750,9 +2036,11 @@ function enemyAttack(lines, guarded) {
   lines.push(guarded ? 'ゆうしゃは みを まもっている。' : 'ゆうしゃの こうげき！ しかし こうげきは はずれた！');
   lines.push(`${e.name}は ${e.verb}！ ゆうしゃは ${dmg} の ダメージを うけた！`);
   if (!guarded) popup('MISS', 'miss');
+  SND.se(guarded ? 'guard' : 'miss');
   setTimeout(() => {
     replay($('stage'), 'attack');
     setTimeout(() => {
+      SND.se('damage');
       if (!reduceMotion.matches) { replay($('redflash'), 'go'); replay($('status'), 'hurt'); }
     }, 220);
   }, 200);
@@ -1806,14 +2094,15 @@ function atbTick(now) {
   const dt = atbLast ? Math.min(0.25, (now - atbLast) / 1000) : 0;
   atbLast = now;
   // time attack: count up while a question is open
-  if (set && set.ta && !$('battle').hidden && !answered && !set.over && !document.hidden) {
+  if (set && set.ta && !$('battle').hidden && $('dlg').hidden && !answered && !set.over && !document.hidden) {
     set.time += dt;
     $('p-time').textContent = fmtTime(set.time);
   }
-  if (!set || set.mode !== 'active' || $('battle').hidden || answered || set.over || document.hidden || !set.enemy || set.enemy.hp <= 0) return;
+  if (!set || set.mode !== 'active' || $('battle').hidden || !$('dlg').hidden || answered || set.over || document.hidden || !set.enemy || set.enemy.hp <= 0) return;
   set.gauge += dt;
-  if (set.gauge >= set.enemy.wait) { set.gauge = 0; timedAttack(); }
+  if (set.gauge >= set.enemy.wait) { set.gauge = 0; set.warned = false; timedAttack(); }
   const ratio = set.gauge / set.enemy.wait, bar = $('e-atb');
+  if (ratio > 0.8 && !set.warned) { set.warned = true; SND.se('warn'); }
   bar.style.width = Math.min(100, ratio * 100) + '%';
   bar.classList.toggle('soon', ratio > 0.8);
 }
@@ -1825,7 +2114,7 @@ function timedAttack() {
   set.php -= dmg;
   const lines = [`${e.name}は ${e.verb}！ ゆうしゃは ${dmg} の ダメージを うけた！`];
   replay($('stage'), 'attack');
-  setTimeout(() => { if (!reduceMotion.matches) { replay($('redflash'), 'go'); replay($('status'), 'hurt'); } }, 220);
+  setTimeout(() => { SND.se('damage'); if (!reduceMotion.matches) { replay($('redflash'), 'go'); replay($('status'), 'hurt'); } }, 220);
   if (set.php <= 0) {
     set.php = 0; set.over = true;
     lines.push('ゆうしゃは ちからつきた…');
@@ -1879,7 +2168,9 @@ function showSummary() {
     const key = `${settings.from}>${settings.to}|${set.target}|${set.mode}`;
     const best = store.get('molq.best', {});
     const prev = best[key];
-    if (!set.over && (prev == null || set.time < prev)) {
+    if (set.debug) {
+      $('sum-best').textContent = 'デバッグモードの ぼうけんなので、ベストタイムには 記録しません。';
+    } else if (!set.over && (prev == null || set.time < prev)) {
       best[key] = set.time; store.set('molq.best', best);
       $('sum-best').textContent = prev == null ? 'はじめての クリア！ ベストタイムに きろくした。' : `ベストタイム こうしん！（まえの ベスト ${fmtTime(prev)}）`;
     } else {
@@ -1888,6 +2179,7 @@ function showSummary() {
   }
   store.set('molq.last', { label, target: set.target, n, ok, kills: set.kills, time: set.ta ? set.time : null });
   show('summary');
+  SND.music(set.over ? 'lose' : 'win');
   $('summary').scrollIntoView({ block: 'start' });
   if (!set.over) { FX.cracker(); FX.fireworks(ok === n ? 6 : 3); }
 }
@@ -1896,28 +2188,33 @@ function showSummary() {
 $('sel-from').onchange = updateComboNote;
 $('sel-to').onchange = updateComboNote;
 document.querySelectorAll('input[name="count"], input[name="mode"], input[name="ta"]').forEach(r => r.onchange = readSettings);
-$('btn-start').onclick = startSet;
-$('btn-again').onclick = startSet;
+$('btn-start').onclick = () => startSet(null);
+$('btn-again').onclick = () => startSet(lastOpts);
 $('btn-home').onclick = () => { renderHome(); show('home'); };
 $('btn-zukan').onclick = () => { renderZukan(); show('zukan'); $('zukan').scrollIntoView({ block: 'start' }); };
-$('btn-reset').onclick = () => {
+// reset asks in the same dialog as 「にげる」; the safe choice has the cursor
+$('btn-reset').onclick = e => {
+  dlgFrom = e.currentTarget;
   const lv = levelOf(store.get('molq.exp', 0));
   const z = zukanGet(), got = MONSTERS.filter(m => z[m.id]).length;
   const bests = Object.keys(store.get('molq.best', {})).length;
-  $('reset-text').textContent = `ほんとうに リセットしますか？ いまの レベル（Lv.${lv}）、モンスターずかん（${got} / ${MONSTERS.length}）、ベストタイム（${bests}件）の きろくが きえて、もとに もどせません。`;
-  $('reset-confirm').hidden = false;
   $('reset-done').hidden = true;
-  $('btn-reset-no').focus();
+  $('dlg').innerHTML = `<div class="dbox" role="dialog" aria-label="リセット"><h3>ほんとうに リセットしますか？</h3>
+    <p class="note">いまの レベル（Lv.${lv}）、モンスターずかん（${got} / ${MONSTERS.length}）、ベストタイム（${bests}件）の きろくが きえて、もとに もどせません。</p>
+    <div class="dbtns"><button class="btn danger" id="resetYes" type="button">リセットする</button><button class="btn" id="resetNo" type="button">やめる</button></div></div>`;
+  $('dlg').hidden = false;
+  $('resetNo').focus();
 };
-$('btn-reset-no').onclick = () => { $('reset-confirm').hidden = true; };
-$('btn-reset-yes').onclick = () => {
-  try { ['molq.exp', 'molq.zukan', 'molq.best'].forEach(k => localStorage.removeItem(k)); } catch (e) { }
-  $('reset-confirm').hidden = true;
-  renderHome();
-  $('reset-done').hidden = false;
-};
-$('btn-zk-back').onclick = () => { renderHome(); show('home'); };
-$('btn-quit').onclick = () => { renderHome(); show('home'); };
+$('btn-zk-back').onclick = () => { renderHome(); show('home'); kbFocus($('btn-zukan')); };  // the cursor returns to the book button
+// 「にげる」 asks first, so a stray click does not end the adventure
+function quitDlg() {
+  $('dlg').innerHTML = `<div class="dbox" role="dialog" aria-label="にげる"><h3>ほんとうに にげますか？</h3>
+    <p class="note">ここまでの ぼうけんは 終わり、タイトルへ もどります。たおした モンスターの ずかんと、手に入れた 経験値は 記録されています。</p>
+    <div class="dbtns"><button class="btn danger" id="quitYes" type="button">にげる</button><button class="btn" id="quitNo" type="button">たたかいを つづける</button></div></div>`;
+  $('dlg').hidden = false;
+  $('quitNo').focus();
+}
+$('btn-quit').onclick = e => { dlgFrom = e.currentTarget; quitDlg(); };
 // tap or click inside the display to move the cursor there
 $('expr').addEventListener('click', e => {
   if (answered || !expr) return;
@@ -1930,18 +2227,260 @@ $('expr').addEventListener('click', e => {
 });
 $('keys').addEventListener('click', e => { const b = e.target.closest('.key'); if (b) press(b.dataset.k); });
 $('btn-check').onclick = check;
+
+// ---- sound settings dialog (as in Element World): BGM / effects each OFF・小・中・大 ----
+let dlgFrom = null;
+function sndIcon() {
+  const v = SND.vol, on = v.bgm > 0 || v.se > 0;
+  ['hSnd', 'btn-snd'].forEach(id => { const b = $(id); b.classList.toggle('mute', !on); b.title = on ? 'おとの設定（いまは音あり）' : 'おとの設定（いまは音なし）'; });
+}
+function sndDlg() {
+  const v = SND.vol;
+  const row = (k, lab) => `<div class="srow"><b>${lab}</b>${['OFF', '小', '中', '大'].map((t, i) =>
+    `<button class="sbtn ${v[k] === i ? 'on' : ''}" type="button" data-sk="${k}" data-sv="${i}">${t}</button>`).join('')}</div>`;
+  $('dlg').innerHTML = `<div class="dbox sbox" role="dialog" aria-label="おとの設定"><h3>おとの設定</h3>${row('bgm', 'BGM')}${row('se', '効果音')}
+    <p class="note">BGMと効果音は、このゲームのために作ったオリジナルです。</p>
+    <button class="btn ghost dclose" id="sX" type="button">とじる</button></div>`;
+  $('dlg').hidden = false;
+  const on = $('dlg').querySelector('.sbtn.on'); if (on) on.focus();
+}
+['hSnd', 'btn-snd'].forEach(id => $(id).addEventListener('click', e => { dlgFrom = e.currentTarget; sndDlg(); }));
+function closeDlg() { $('dlg').hidden = true; if (dlgFrom && dlgFrom.getClientRects().length) dlgFrom.focus(); }
+
+// ---- debug mode (as in Element World): type "teacher" on a keyboard, or tap the title picture 7 times quickly ----
+// It fixes the hero's level for battles and starts a battle with any monster; saved EXP is never rewritten.
+const dbg = () => store.get('molq.debug', null);
+function dbgBadge() {
+  const d = dbg();
+  $('dbg-badge').hidden = !d;
+  if (d) $('dbg-badge').textContent = d.lv ? `デバッグモード（Lv.${d.lv} で たたかう）` : 'デバッグモード';
+}
+function dbgDlg(msg = '') {
+  const d = dbg() || {};
+  const lvBtn = (lv, t) => `<button class="sbtn ${(d.lv || null) === lv ? 'on' : ''}" type="button" data-dlv="${lv || 0}">${t}</button>`;
+  $('dlg').innerHTML = `<div class="dbox dbg" role="dialog" aria-label="デバッグモード"><h3>デバッグモード</h3>
+    <div class="trow"><span>ずかんを全部見る</span><button class="sbtn ${d.dx ? 'on' : ''}" type="button" data-ddx="1">${d.dx ? 'ON' : 'OFF'}</button></div>
+    <p class="note">ゆうしゃの レベル（バトルで使う レベルを 固定します）</p>
+    <div class="dlvs">${lvBtn(null, 'ふつう')}${Array.from({ length: 10 }, (_, i) => lvBtn(i + 1, i + 1)).join('')}</div>
+    <p class="note">モンスターを えらんで、すぐに たたかう（1体だけの ぼうけん）。もんだいの しゅるい・バトルモード・タイムアタックは、タイトル画面の 設定を 使います。</p>
+    <div class="dmons">${MONSTERS.map((m, i) => `<button class="sbtn dmon" type="button" data-dmon="${i}"><canvas width="32" height="32" aria-hidden="true"></canvas>${m.name}</button>`).join('')}</div>
+    ${msg ? `<p class="note err">${msg}</p>` : ''}
+    <p class="note">ずかんを全部見ても、ずかんの 記録は 書きかわりません。レベルを 固定しても、保存されている 経験値は 書きかわりません（バトル中は レベルが 上がりません）。たおした モンスターの ずかんと 経験値は 記録されますが、ベストタイムは 記録しません。デバッグモードを 終えると 元に もどります。</p>
+    <div class="dbtns"><button class="btn ghost" id="dbgEnd" type="button">デバッグモードを 終える</button><button class="btn" id="dbgX" type="button">とじる</button></div></div>`;
+  $('dlg').querySelectorAll('.dmon canvas').forEach((c, i) => drawSprite(c, MONSTERS[i]));
+  $('dlg').hidden = false;
+}
+function dbgOpen() { if (!dbg()) store.set('molq.debug', { lv: null }); dbgBadge(); renderHero(); dbgDlg(); $('dbgX').focus(); }
+{
+  let buf = '', taps = [];
+  document.addEventListener('keydown', e => {
+    if (!$('battle').hidden || e.key.length !== 1 || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    buf = (buf + e.key.toLowerCase()).slice(-7);
+    if (buf === 'teacher') { buf = ''; dlgFrom = null; dbgOpen(); }
+  }, true);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.title-hero')) return;
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 4000); taps.push(now);
+    if (taps.length >= 7) { taps = []; dlgFrom = null; dbgOpen(); }
+  });
+}
+
+$('dlg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (e.target === $('dlg') || (b && (b.id === 'sX' || b.id === 'dbgX' || b.id === 'quitNo' || b.id === 'resetNo'))) { SND.se('select'); closeDlg(); return; }
+  if (b && b.id === 'resetYes') {
+    try { ['molq.exp', 'molq.zukan', 'molq.best'].forEach(k => localStorage.removeItem(k)); } catch (err) { }
+    $('dlg').hidden = true;
+    renderHome();
+    $('reset-done').hidden = false;
+    kbFocus($('btn-reset'));
+    return;
+  }
+  if (b && b.id === 'quitYes') { $('dlg').hidden = true; renderHome(); show('home'); kbFocus($('btn-start')); return; }
+  if (!b) return;
+  if (b.dataset.sk) {
+    SND.setVol(b.dataset.sk, +b.dataset.sv);
+    sndIcon(); sndDlg();
+    SND.se('select');
+    const on = $('dlg').querySelector(`.sbtn[data-sk="${b.dataset.sk}"].on`); if (on) on.focus();
+    return;
+  }
+  if (b.dataset.ddx) {
+    const d = dbg() || {};
+    store.set('molq.debug', { ...d, dx: !d.dx });
+    SND.se('select'); renderZukan(); dbgDlg();
+    $('dlg').querySelector('[data-ddx]').focus();
+    return;
+  }
+  if (b.dataset.dlv !== undefined) {
+    const lv = +b.dataset.dlv || null;
+    store.set('molq.debug', { ...(dbg() || {}), lv });
+    SND.se('select'); dbgBadge(); renderHero(); dbgDlg();
+    const on = $('dlg').querySelector(`[data-dlv="${lv || 0}"]`); if (on) on.focus();
+    return;
+  }
+  if (b.dataset.dmon !== undefined) {
+    readSettings();
+    if (!combos(settings.from, settings.to).length) { dbgDlg('タイトル画面で もんだいの しゅるいを えらびなおしてください（同じ量どうしは えらべません）。'); return; }
+    $('dlg').hidden = true;
+    startSet({ lineup: [+b.dataset.dmon] });
+    return;
+  }
+  if (b.id === 'dbgEnd') {
+    try { localStorage.removeItem('molq.debug'); } catch (err) { }
+    SND.se('select'); dbgBadge(); renderHero(); closeDlg();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dlg').hidden) { e.preventDefault(); closeDlg(); } }, true);
+
+// ---- title screen: ↑↓ move between rows, ←→ change the choice in a row, Enter presses a button ----
+function titleRows() {
+  const rows = [$('hSnd'), $('sel-from'), $('sel-to'),
+    document.querySelector('input[name="count"]:checked'),
+    document.querySelector('input[name="mode"]:checked'),
+    document.querySelector('input[name="ta"]:checked'),
+    $('btn-start'), $('btn-zukan'), $('btn-reset')];
+  return rows.filter(el => el && !el.disabled);
+}
+document.addEventListener('keydown', e => {
+  if ($('home').hidden || !$('dlg').hidden || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  const k = e.key;
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(k)) return;
+  const a = document.activeElement, rows = titleRows();
+  const idx = rows.findIndex(r => r === a || (a && a.type === 'radio' && r.name === a.name));
+  if (k === 'ArrowUp' || k === 'ArrowDown') {
+    e.preventDefault();
+    // the cursor first appears on the start button (or on the problem type when it cannot start yet)
+    const first = rows.includes($('btn-start')) ? $('btn-start') : $('sel-from');
+    const i = idx < 0 ? rows.indexOf(first) : Math.max(0, Math.min(rows.length - 1, idx + (k === 'ArrowDown' ? 1 : -1)));
+    kbFocus(rows[i]);
+    return;
+  }
+  if (idx < 0) return;
+  if (k === 'ArrowLeft' || k === 'ArrowRight') {
+    const d = k === 'ArrowRight' ? 1 : -1;
+    if (a.tagName === 'SELECT') {
+      e.preventDefault();
+      const n = a.selectedIndex + d;
+      if (n >= 0 && n < a.options.length) { a.selectedIndex = n; a.dispatchEvent(new Event('change')); SND.se('select'); }
+    } else if (a.type === 'radio') {
+      e.preventDefault();
+      const g = [...document.querySelectorAll(`input[name="${a.name}"]`)], n = g.indexOf(a) + d;
+      if (n >= 0 && n < g.length) { g[n].checked = true; kbFocus(g[n]); g[n].dispatchEvent(new Event('change')); }
+    }
+    return;
+  }
+  // Enter: a button presses itself; on a setting it confirms and moves to the next row
+  if (a.tagName === 'SELECT' || a.type === 'radio') { e.preventDefault(); kbFocus(rows[Math.min(rows.length - 1, idx + 1)]); }
+});
+
+function kbFocus(el) {
+  el.focus({ preventScroll: true });
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'nearest' });
+}
+// ---- result screen: ↑↓ (or ←→) move between 「もういちど ぼうけん」 and 「タイトルへ もどる」, Enter presses; past the ends ↑↓ scroll ----
+document.addEventListener('keydown', e => {
+  if ($('summary').hidden || !$('dlg').hidden || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const order = [$('btn-again'), $('btn-home')], i = order.indexOf(document.activeElement);
+  if (i < 0) { kbFocus(order[0]); return; }
+  const j = i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1);
+  if (j < 0 || j >= order.length) {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') window.scrollBy({ top: e.key === 'ArrowDown' ? 140 : -140, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    return;
+  }
+  kbFocus(order[j]);
+});
+
+// ---- monster book: ↑↓ put the cursor on 「タイトルへ もどる」; once it is there, ↑↓ scroll the page and Enter goes back ----
+document.addEventListener('keydown', e => {
+  if ($('zukan').hidden || !$('dlg').hidden || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  const back = $('btn-zk-back');
+  if (document.activeElement !== back) { kbFocus(back); return; }
+  window.scrollBy({ top: e.key === 'ArrowDown' ? 140 : -140, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+});
+
+// arrow keys move a cursor to the nearest button in that direction (as in Element World)
+function nearest(btns, cur, k) {
+  const r = cur.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+  let best = null, bs = Infinity;
+  for (const o of btns) {
+    if (o === cur) continue;
+    const q = o.getBoundingClientRect(), dx = (q.left + q.right) / 2 - cx, dy = (q.top + q.bottom) / 2 - cy;
+    const ok = k === 'ArrowDown' ? q.top >= r.bottom - 4 : k === 'ArrowUp' ? q.bottom <= r.top + 4
+      : k === 'ArrowRight' ? q.left >= r.right - 4 && Math.abs(dy) < r.height : q.right <= r.left + 4 && Math.abs(dy) < r.height;
+    if (!ok) continue;
+    const sc = (k === 'ArrowDown' || k === 'ArrowUp') ? Math.abs(dy) + Math.abs(dx) * 2 : Math.abs(dx) + Math.abs(dy) * 3;
+    if (sc < bs) { bs = sc; best = o; }
+  }
+  return best;
+}
+document.addEventListener('keydown', e => {
+  if ($('dlg').hidden || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  const k = e.key;
+  if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(k)) return;
+  e.preventDefault();
+  const btns = [...$('dlg').querySelectorAll('button:not(:disabled)')];
+  const inside = btns.includes(document.activeElement);
+  const cur = inside ? document.activeElement : ($('dlg').querySelector('.sbtn.on') || btns[0]);
+  if (!cur) return;
+  if (k === 'Enter') { cur.click(); return; }
+  if (!inside) { kbFocus(cur); return; }
+  let n = nearest(btns, cur, k);
+  // moving up or down into a volume row lands on that row's current choice
+  if (n && n.dataset.sk && n.dataset.sk !== cur.dataset.sk) n = $('dlg').querySelector(`.sbtn.on[data-sk="${n.dataset.sk}"]`) || n;
+  if (n) kbFocus(n);
+});
+
+// a short click for the menu buttons
+document.addEventListener('click', e => {
+  if (e.target.closest('#btn-zukan, #btn-zk-back, #btn-home, #btn-quit, #btn-reset, #hSnd, #btn-snd')) SND.se('select');
+});
+document.querySelectorAll('.settings input[type="radio"]').forEach(r => r.addEventListener('change', () => SND.se('select')));
+sndIcon();
+dbgBadge();
 $('btn-skip').onclick = () => { if (!answered) finish(null, true); };
 $('btn-hint').onclick = () => {
+  SND.se('hint');
   if (!cur.hinted) { cur.hinted = true; say(['ヒントを みた！', 'この ターンの こうげきりょくが はんぶんに なった。']); }
   $('hint').innerHTML = routeHtml(cur.type) + `<div>${cur.hint}</div>`;
   $('hint').hidden = false; setMap(cur);
   if (narrow()) $('hint').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
 document.addEventListener('keydown', e => {
-  if ($('battle').hidden || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('battle').hidden || !$('dlg').hidden || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = e.target.tagName;
   if (tag === 'SELECT' || tag === 'INPUT') return;
   const map = { 'Backspace': 'BS', 'Delete': 'DEL', 'Escape': 'C', 'ArrowLeft': 'L', 'ArrowRight': 'R', 'Home': 'HOME', 'End': 'END', 'x': '*', 'X': '*', '×': '*', '÷': '/', 'e': 'E', 'E': 'E', '^': 'E', 'a': 'NA', 'A': 'NA', 'v': 'VM', 'V': 'VM' };
+  const focusId = document.activeElement && document.activeElement.id;
+  const COLUMN = ['btn-snd', 'btn-check', 'btn-quit'], ROW = ['btn-check', 'btn-hint', 'btn-skip'];
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    let i = COLUMN.indexOf(ROW.includes(focusId) ? 'btn-check' : focusId);
+    const down = e.key === 'ArrowDown';
+    // past the ends (↓ on にげる, ↑ on ♪ おと) the page scrolls instead, as in Element World
+    if ((down && i === COLUMN.length - 1) || (!down && i === 0)) { window.scrollBy({ top: down ? 140 : -140, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); return; }
+    if (down && COLUMN[i] === 'btn-check') {
+      const below = $('calcbox').getBoundingClientRect().bottom - innerHeight;
+      const canScroll = scrollY + innerHeight < document.documentElement.scrollHeight - 2;
+      if (below > 2 && canScroll) { window.scrollBy({ top: Math.min(140, Math.ceil(below)), behavior: reduceMotion.matches ? 'auto' : 'smooth' }); return; }
+    }
+    i = i < 0 ? 1 : i + (down ? 1 : -1);
+    kbFocus($(COLUMN[i]));
+    return;
+  }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && ROW.includes(focusId)) {
+    e.preventDefault();
+    const on = ROW.filter(id => !$(id).disabled);
+    const j = Math.max(0, Math.min(on.length - 1, on.indexOf(focusId) + (e.key === 'ArrowRight' ? 1 : -1)));
+    kbFocus($(on[j]));
+    return;
+  }
   if (e.key === 'Enter') {
     if (tag === 'BUTTON' && e.target !== $('btn-check') && !e.target.classList.contains('key')) return;
     e.preventDefault(); check(); return;
